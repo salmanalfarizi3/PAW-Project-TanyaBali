@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main class="admin-wrap">
+        <h1><%= title %></h1>
+
+        <form
+            action="<%= product
+                ? `/admin/${jenis}/${product.id}/edit`
+                : `/admin/${jenis}` %>"
+            method="POST"
+        >
+            <div>
+                <label>Nama</label>
+                <input
+                    type="text"
+                    name="name"
+                    maxlength="180"
+                    value="<%= product ? product.name : '' %>"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Kategori / Wilayah</label>
+                <input
+                    type="text"
+                    name="category"
+                    maxlength="120"
+                    value="<%= product ? product.category : '' %>"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Harga</label>
+                <input
+                    type="number"
+                    name="price"
+                    min="0"
+                    max="1000000000"
+                    step="0.01"
+                    value="<%= product ? product.price : '0' %>"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Deskripsi</label>
+                <textarea name="description" rows="5"><%= product ? product.description || '' : '' %></textarea>
+            </div>
+
+            <button type="submit">
+                <%= product ? 'Simpan Perubahan' : 'Tambah Data' %>
+            </button>
+
+            <a href="/admin/<%= jenis %>">Batal</a>
+        </form>
+    </main>
+</body>
+</html>

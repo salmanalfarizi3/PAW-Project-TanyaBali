@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<main class="admin-wrap">
+
+    <header>
+        <h1><%= item ? 'Edit Pengetahuan Chatbot' : 'Tambah Pengetahuan Chatbot' %></h1>
+        <p>Masukkan informasi yang akan digunakan sebagai sumber pengetahuan TanyaBali AI.</p>
+        <a href="/admin/knowledge">Kembali ke Daftar Pengetahuan</a>
+    </header>
+
+    <hr>
+
+    <section>
+        <form action="<%= formAction %>" method="POST">
+
+            <div>
+                <label for="name">Nama Pengetahuan</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    maxlength="180"
+                    value="<%= item ? item.name : '' %>"
+                    placeholder="Contoh: Pura Tanah Lot"
+                    required
+                >
+            </div>
+
+            <br>
+
+            <div>
+                <label for="category">Kategori</label>
+                <input
+                    type="text"
+                    id="category"
+                    name="category"
+                    maxlength="120"
+                    value="<%= item ? item.category : '' %>"
+                    placeholder="Contoh: Wisata Budaya"
+                    required
+                >
+            </div>
+
+            <br>
+
+            <div>
+                <label for="description">Deskripsi / Informasi</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="6"
+                    placeholder="Masukkan informasi lengkap yang dapat digunakan chatbot..."
+                    required
+                ><%= item ? item.description : '' %></textarea>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="keywords">Kata Kunci</label>
+                <input
+                    type="text"
+                    id="keywords"
+                    name="keywords"
+                    value="<%= item ? (item.keywords || '') : '' %>"
+                    placeholder="Contoh: tanah lot, pura, sunset, tabanan"
+                >
+                <small>Pisahkan setiap kata kunci menggunakan koma.</small>
+            </div>
+
+            <br>
+
+            <div>
+                <label>
+                    <input
+                        type="checkbox"
+                        name="is_active"
+                        <%= !item || item.is_active ? 'checked' : '' %>
+                    >
+                    Aktifkan pengetahuan ini untuk chatbot
+                </label>
+            </div>
+
+            <br>
+
+            <div>
+                <button type="submit">
+                    <%= item ? 'Simpan Perubahan' : 'Tambah Pengetahuan' %>
+                </button>
+
+                <a href="/admin/knowledge">Batal</a>
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+</body>
+</html>

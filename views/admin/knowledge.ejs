@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="admin-wrap">
+
+    <header>
+        <h1>Manajemen Pengetahuan Chatbot</h1>
+        <p>Kelola informasi yang digunakan TanyaBali AI untuk menjawab pertanyaan pengguna.</p>
+        <a href="/admin">Kembali ke Dashboard</a>
+    </header>
+
+    <hr>
+
+    <section>
+        <h2>Ringkasan Pengetahuan</h2>
+        <p>Total data pengetahuan: <strong><%= knowledge.length %></strong></p>
+        <p>Data aktif: <strong><%= knowledge.filter(item => item.is_active).length %></strong></p>
+        <p>Data nonaktif: <strong><%= knowledge.filter(item => !item.is_active).length %></strong></p>
+
+        <a href="/admin/knowledge/tambah">+ Tambah Pengetahuan</a>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Daftar Pengetahuan Chatbot</h2>
+
+        <div class="admin-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Pengetahuan</th>
+                        <th>Kategori</th>
+                        <th>Kata Kunci</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (knowledge.length === 0) { %>
+                        <tr>
+                            <td colspan="6">Belum ada data pengetahuan chatbot.</td>
+                        </tr>
+                    <% } %>
+
+                    <% knowledge.forEach(item => { %>
+                        <tr>
+                            <td><%= item.id %></td>
+                            <td><%= item.name %></td>
+                            <td><%= item.category %></td>
+                            <td><%= item.keywords || '-' %></td>
+                            <td>
+                                <% if (item.is_active) { %>
+                                    <strong>Aktif</strong>
+                                <% } else { %>
+                                    Nonaktif
+                                <% } %>
+                            </td>
+                            <td>
+                                <a href="/admin/knowledge/<%= item.id %>/edit">Edit</a>
+
+                                <form
+                                    action="/admin/knowledge/<%= item.id %>/hapus"
+                                    method="POST"
+                                    onsubmit="return confirm('Yakin ingin menghapus pengetahuan ini?')"
+                                >
+                                    <button type="submit">Hapus</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <hr>
+
+    <footer>
+        <a href="/admin">Kembali ke Dashboard</a>
+    </footer>
+
+</main>
+</body>
+</html>

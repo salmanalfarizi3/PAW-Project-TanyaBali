@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+     <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <h2>TanyaBali</h2>
+            <p class="admin-subtitle">Admin Panel</p>
+        </div>
+
+        <p class="admin-menu-title">MENU UTAMA</p>
+
+        <nav class="admin-nav">
+            <a href="/admin" class="active">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/admin/wisata">
+                <span class="nav-icon">🏝</span>
+                Kelola Wisata
+            </a>
+
+            <a href="/admin/kuliner">
+                <span class="nav-icon">🍜</span>
+                Kelola Kuliner
+            </a>
+
+            <a href="/admin/knowledge">
+                <span class="nav-icon">🤖</span>
+                Pengetahuan Chatbot
+            </a>
+
+            <a href="/admin/users">
+                <span class="nav-icon">👥</span>
+                Manajemen Pengguna
+            </a>
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+            <a href="/">← Kembali ke Website</a>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="admin-btn admin-btn-danger">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Panel pengelolaan website TanyaBali</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <div class="admin-profile-info">
+                    <strong><%= user.name %></strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="admin-content">
+
+            <section class="admin-welcome">
+                <h1>Selamat Datang, <%= user.name %>!</h1>
+                <p>
+                    Kelola informasi wisata, kuliner, pengguna,
+                    dan pengetahuan chatbot melalui dashboard ini.
+                </p>
+            </section>
+
+            <!-- STATISTIK -->
+            <section>
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Ringkasan Data</h2>
+                        <p>Informasi keseluruhan platform TanyaBali</p>
+                    </div>
+                </div>
+
+                <div class="admin-stat-grid">
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon">📊</div>
+                        <p>Total Informasi</p>
+                        <h2><%= totalProducts %></h2>
+                        <span>Seluruh data wisata dan kuliner</span>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon">🏝️</div>
+                        <p>Informasi Wisata</p>
+                        <h2><%= totalWisata %></h2>
+                        <span>Data destinasi wisata Bali</span>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon">🍜</div>
+                        <p>Informasi Kuliner</p>
+                        <h2><%= totalKuliner %></h2>
+                        <span>Data makanan khas Bali</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- MENU PENGELOLAAN -->
+            <section class="admin-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Menu Pengelolaan</h2>
+                        <p>Pilih bagian yang ingin kamu kelola</p>
+                    </div>
+                </div>
+
+                <div class="admin-menu-grid">
+
+                    <article class="admin-menu-card">
+                        <div class="menu-icon">🏝️</div>
+                        <h3>Informasi Wisata</h3>
+                        <p>
+                            Tambah, lihat, edit, dan hapus informasi
+                            tempat wisata di Bali.
+                        </p>
+                        <a href="/admin/wisata" class="menu-link">
+                            Kelola Wisata →
+                        </a>
+                    </article>
+
+                    <article class="admin-menu-card">
+                        <div class="menu-icon">🍜</div>
+                        <h3>Informasi Kuliner</h3>
+                        <p>
+                            Kelola informasi makanan dan kuliner
+                            khas daerah Bali.
+                        </p>
+                        <a href="/admin/kuliner" class="menu-link">
+                            Kelola Kuliner →
+                        </a>
+                    </article>
+
+                    <article class="admin-menu-card">
+                        <div class="menu-icon">🤖</div>
+                        <h3>Pengetahuan Chatbot</h3>
+                        <p>
+                            Kelola sumber informasi dan pengetahuan
+                            untuk membantu jawaban chatbot.
+                        </p>
+                        <a href="/admin/knowledge" class="menu-link">
+                            Kelola Chatbot →
+                        </a>
+                    </article>
+
+                    <article class="admin-menu-card">
+                        <div class="menu-icon">👥</div>
+                        <h3>Manajemen Pengguna</h3>
+                        <p>
+                            Lihat daftar akun, email, peran,
+                            dan informasi pengguna.
+                        </p>
+                        <a href="/admin/users" class="menu-link">
+                            Kelola Pengguna →
+                        </a>
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

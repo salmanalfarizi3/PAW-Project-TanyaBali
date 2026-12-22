@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <main class="admin-wrap">
+
+        <header>
+            <h1>Manajemen Pengguna</h1>
+            <p>Daftar akun yang terdaftar di TanyaBali.</p>
+            <a href="/admin">Kembali ke Dashboard</a>
+        </header>
+
+        <section>
+            <h2>Daftar Pengguna</h2>
+
+            <p>Total pengguna: <strong><%= users.length %></strong></p>
+
+            <div class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Tanggal Daftar</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (users.length === 0) { %>
+                            <tr>
+                                <td colspan="5">Belum ada pengguna.</td>
+                            </tr>
+                        <% } %>
+
+                        <% users.forEach(user => { %>
+                            <tr>
+                                <td><%= user.id %></td>
+                                <td><%= user.name %></td>
+                                <td><%= user.email %></td>
+                                <td>
+                                    <% if (user.role === 'admin') { %>
+                                        <strong>Admin</strong>
+                                    <% } else { %>
+                                        Pengguna
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <%= new Date(user.created_at).toLocaleDateString('id-ID') %>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

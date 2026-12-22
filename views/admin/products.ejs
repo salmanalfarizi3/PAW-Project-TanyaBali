@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main class="admin-wrap">
+        <h1>Kelola <%= jenis === 'wisata' ? 'Wisata' : 'Kuliner' %></h1>
+
+        <a href="/admin">Kembali ke Dashboard</a>
+
+        <p>
+            <a href="/admin/<%= jenis %>/tambah">
+                + Tambah <%= jenis === 'wisata' ? 'Wisata' : 'Kuliner' %>
+            </a>
+        </p>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Kategori/Wilayah</th>
+                    <th>Harga</th>
+                    <th>Deskripsi</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% if (products.length === 0) { %>
+                    <tr>
+                        <td colspan="5">Belum ada data.</td>
+                    </tr>
+                <% } %>
+
+                <% products.forEach(product => { %>
+                    <tr>
+                        <td><%= product.name %></td>
+                        <td><%= product.category %></td>
+                        <td>Rp <%= Number(product.price).toLocaleString('id-ID') %></td>
+                        <td><%= product.description || '-' %></td>
+                        <td>
+                            <a href="/admin/<%= jenis %>/<%= product.id %>/edit">
+                                Edit
+                            </a>
+
+                            <form
+                                action="/admin/<%= jenis %>/<%= product.id %>/hapus"
+                                method="POST"
+                                onsubmit="return confirm('Yakin ingin menghapus data ini?')"
+                            >
+                                <button type="submit">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
