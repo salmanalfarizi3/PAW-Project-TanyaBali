@@ -1,6 +1,7 @@
 
 const bcrypt = require('bcryptjs');
 const users = require('../models/userModel');
+const telegramService = require('../services/telegramService');
 
 // Halaman Login
 exports.loginPage = (req, res) => {
@@ -54,13 +55,30 @@ exports.register = async (req, res, next) => {
 
         const passwordHash = await bcrypt.hash(password, 12);
 
-        // Akun baru otomatis memiliki role user
+        // Simpan pengguna baru ke database
         const user = await users.create({
             name,
             email,
             passwordHash
         });
 
+        // Kirim notifikasi registrasi baru ke Telegram Admin
+        try {
+            await telegramService.sendMessage(
+                '🎉 <b>Pengguna Baru Mendaftar!</b>\n\n' +
+                `👤 Nama: ${name}\n` +
+                `📧 Email: ${email}\n` +
+                '✅ Status: Registrasi berhasil\n\n' +
+                'TanyaBali Notification System'
+            );
+        } catch (telegramError) {
+            console.error(
+                'Notifikasi Telegram gagal:',
+                telegramError.message
+            );
+        }
+
+        // Buat session pengguna
         req.session.regenerate(err => {
             if (err) return next(err);
 
@@ -121,12 +139,11 @@ exports.login = async (req, res, next) => {
                 role: user.role
             };
 
-            // Tentukan halaman berdasarkan role
+            // Redirect berdasarkan role
             if (user.role === 'admin') {
                 return res.redirect('/admin');
             }
 
-            // Redirect pengguna biasa
             const dest = String(req.body.next || '/');
 
             return res.redirect(
