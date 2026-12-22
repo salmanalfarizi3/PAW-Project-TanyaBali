@@ -10,7 +10,7 @@ function cekJenis(jenis) {
     return validJenis.includes(jenis);
 }
 
-// Escape HTML agar data aman saat dikirim dengan Telegram HTML
+// Escape karakter HTML untuk Telegram
 function escapeHTML(value) {
     return String(value || '').replace(/[&<>"']/g, char => ({
         '&': '&amp;',
@@ -21,7 +21,7 @@ function escapeHTML(value) {
     })[char]);
 }
 
-// Helper notifikasi Telegram
+// Mengirim notifikasi Telegram
 async function kirimNotifikasiTelegram(pesan) {
     try {
         await telegramService.sendMessage(pesan);
@@ -33,7 +33,7 @@ async function kirimNotifikasiTelegram(pesan) {
     }
 }
 
-// Informasi admin yang sedang login
+// Nama admin yang sedang login
 function namaAdmin(req) {
     return escapeHTML(req.session.user?.name || 'Admin');
 }
@@ -133,7 +133,6 @@ exports.create = async (req, res, next) => {
             description
         });
 
-        // Notifikasi Telegram
         await kirimNotifikasiTelegram(
             `🎉 <b>Data ${jenis.toUpperCase()} Baru Ditambahkan!</b>\n\n` +
             `📌 Nama: ${escapeHTML(name)}\n` +
@@ -214,7 +213,6 @@ exports.update = async (req, res, next) => {
             description
         });
 
-        // Notifikasi Telegram
         await kirimNotifikasiTelegram(
             `✏️ <b>Data ${jenis.toUpperCase()} Diperbarui!</b>\n\n` +
             `📌 Nama: ${escapeHTML(name)}\n` +
@@ -247,7 +245,6 @@ exports.remove = async (req, res, next) => {
 
         await productModel.deleteProduct(id);
 
-        // Notifikasi Telegram
         await kirimNotifikasiTelegram(
             `🗑️ <b>Data ${jenis.toUpperCase()} Dihapus!</b>\n\n` +
             `📌 Nama: ${escapeHTML(existing.name)}\n` +
@@ -336,6 +333,15 @@ exports.knowledgeCreate = async (req, res, next) => {
             is_active: req.body.is_active === 'on'
         });
 
+        await kirimNotifikasiTelegram(
+            '🤖 <b>Pengetahuan Chatbot Ditambahkan!</b>\n\n' +
+            `📌 Nama: ${escapeHTML(name)}\n` +
+            `📂 Kategori: ${escapeHTML(category)}\n` +
+            `👤 Admin: ${namaAdmin(req)}\n` +
+            '✅ Status: Berhasil ditambahkan\n\n' +
+            'TanyaBali Admin Notification'
+        );
+
         res.redirect('/admin/knowledge');
     } catch (err) {
         next(err);
@@ -408,6 +414,15 @@ exports.knowledgeUpdate = async (req, res, next) => {
             );
         }
 
+        await kirimNotifikasiTelegram(
+            '✏️ <b>Pengetahuan Chatbot Diperbarui!</b>\n\n' +
+            `📌 Nama: ${escapeHTML(name)}\n` +
+            `📂 Kategori: ${escapeHTML(category)}\n` +
+            `👤 Admin: ${namaAdmin(req)}\n` +
+            '✅ Status: Berhasil diperbarui\n\n' +
+            'TanyaBali Admin Notification'
+        );
+
         res.redirect('/admin/knowledge');
     } catch (err) {
         next(err);
@@ -430,6 +445,14 @@ exports.knowledgeDelete = async (req, res, next) => {
                 'Data pengetahuan tidak ditemukan.'
             );
         }
+
+        await kirimNotifikasiTelegram(
+            '🗑️ <b>Pengetahuan Chatbot Dihapus!</b>\n\n' +
+            `🆔 ID: ${escapeHTML(id)}\n` +
+            `👤 Admin: ${namaAdmin(req)}\n` +
+            '✅ Status: Berhasil dihapus\n\n' +
+            'TanyaBali Admin Notification'
+        );
 
         res.redirect('/admin/knowledge');
     } catch (err) {
