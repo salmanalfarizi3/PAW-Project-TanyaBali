@@ -2,11 +2,40 @@
 const productModel = require('../models/productModel');
 const userModel = require('../models/userModel');
 const knowledgeModel = require('../models/knowledgeModel');
+const telegramService = require('../services/telegramService');
 
 const validJenis = ['wisata', 'kuliner'];
 
 function cekJenis(jenis) {
     return validJenis.includes(jenis);
+}
+
+// Escape HTML agar data aman saat dikirim dengan Telegram HTML
+function escapeHTML(value) {
+    return String(value || '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+// Helper notifikasi Telegram
+async function kirimNotifikasiTelegram(pesan) {
+    try {
+        await telegramService.sendMessage(pesan);
+    } catch (error) {
+        console.error(
+            'Notifikasi Telegram gagal:',
+            error.message
+        );
+    }
+}
+
+// Informasi admin yang sedang login
+function namaAdmin(req) {
+    return escapeHTML(req.session.user?.name || 'Admin');
 }
 
 // ===================================
@@ -104,6 +133,16 @@ exports.create = async (req, res, next) => {
             description
         });
 
+        // Notifikasi Telegram
+        await kirimNotifikasiTelegram(
+            `🎉 <b>Data ${jenis.toUpperCase()} Baru Ditambahkan!</b>\n\n` +
+            `📌 Nama: ${escapeHTML(name)}\n` +
+            `📂 Kategori: ${escapeHTML(category)}\n` +
+            `👤 Admin: ${namaAdmin(req)}\n` +
+            `✅ Status: Berhasil ditambahkan\n\n` +
+            'TanyaBali Admin Notification'
+        );
+
         res.redirect(`/admin/${jenis}`);
     } catch (err) {
         next(err);
@@ -175,6 +214,16 @@ exports.update = async (req, res, next) => {
             description
         });
 
+        // Notifikasi Telegram
+        await kirimNotifikasiTelegram(
+            `✏️ <b>Data ${jenis.toUpperCase()} Diperbarui!</b>\n\n` +
+            `📌 Nama: ${escapeHTML(name)}\n` +
+            `📂 Kategori: ${escapeHTML(category)}\n` +
+            `👤 Admin: ${namaAdmin(req)}\n` +
+            `✅ Status: Berhasil diperbarui\n\n` +
+            'TanyaBali Admin Notification'
+        );
+
         res.redirect(`/admin/${jenis}`);
     } catch (err) {
         next(err);
@@ -197,6 +246,16 @@ exports.remove = async (req, res, next) => {
         }
 
         await productModel.deleteProduct(id);
+
+        // Notifikasi Telegram
+        await kirimNotifikasiTelegram(
+            `🗑️ <b>Data ${jenis.toUpperCase()} Dihapus!</b>\n\n` +
+            `📌 Nama: ${escapeHTML(existing.name)}\n` +
+            `📂 Kategori: ${escapeHTML(existing.category)}\n` +
+            `👤 Admin: ${namaAdmin(req)}\n` +
+            `✅ Status: Berhasil dihapus\n\n` +
+            'TanyaBali Admin Notification'
+        );
 
         res.redirect(`/admin/${jenis}`);
     } catch (err) {
