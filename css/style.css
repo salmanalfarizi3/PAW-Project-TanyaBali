@@ -997,4 +997,464 @@ button, input, textarea {
   .hero-caption {
     display: none;
   }
+
+
+/* =========================================
+   TANYABALI - ADMIN DASHBOARD
+========================================= */
+
+.admin-layout {
+    min-height: 100vh;
+    display: flex;
+    background: var(--cream);
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    background: var(--green);
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.admin-sidebar .admin-brand {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    padding: 0 12px;
+    color: white;
+}
+
+.admin-sidebar .admin-brand span {
+    color: var(--gold);
+}
+
+.admin-sidebar .admin-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b9d0c1;
+    padding: 0 12px;
+    margin-bottom: 35px;
+}
+
+.admin-menu-title {
+    color: #9fbdab;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin: 12px 0;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    color: #d7e5db;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    background: var(--green2);
+    color: white;
+}
+
+.admin-nav a .nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.admin-sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid #ffffff25;
+    padding-top: 20px;
+}
+
+.admin-sidebar-bottom a,
+.admin-sidebar-bottom button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #d7e5db;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-sidebar-bottom a:hover,
+.admin-sidebar-bottom button:hover {
+    background: #ffffff15;
+    color: white;
+}
+
+/* Main Content */
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-topbar {
+    height: 76px;
+    padding: 0 38px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-topbar h2 {
+    font-size: 17px;
+    color: var(--green);
+    margin: 0;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-avatar {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--green);
+    font-weight: 800;
+}
+
+.admin-profile-info strong {
+    display: block;
+    font-size: 12px;
+    color: var(--ink);
+}
+
+.admin-profile-info span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* Dashboard Content */
+.admin-content {
+    padding: 38px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.admin-welcome {
+    margin-bottom: 30px;
+}
+
+.admin-welcome .eyebrow {
+    margin-bottom: 10px;
+}
+
+.admin-welcome h1 {
+    font: 700 32px 'Playfair Display', serif;
+    color: var(--green);
+    margin: 0 0 9px;
+}
+
+.admin-welcome p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Statistics */
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.admin-stat-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 7px 25px #183c2a08;
+}
+
+.admin-stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 17px;
+}
+
+.admin-stat-card h3 {
+    font-size: 27px;
+    color: var(--green);
+    margin: 0 0 5px;
+}
+
+.admin-stat-card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+/* Section */
+.admin-section {
+    margin-bottom: 32px;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.admin-section-heading h2 {
+    font: 700 22px 'Playfair Display', serif;
+    color: var(--green);
+    margin: 0;
+}
+
+.admin-section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+/* Management Cards */
+.admin-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.admin-menu-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    transition: .2s;
+}
+
+.admin-menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: #cbdace;
+}
+
+.admin-menu-card .menu-icon {
+    min-width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    color: var(--green);
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.admin-menu-card h3 {
+    color: var(--green);
+    font-size: 14px;
+    margin: 2px 0 8px;
+}
+
+.admin-menu-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0 0 13px;
+}
+
+.admin-menu-card .menu-link {
+    color: var(--green2);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Admin Table */
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 7px 25px #183c2a08;
+}
+
+.admin-table {
+    min-width: 650px;
+}
+
+.admin-table th {
+    padding: 16px;
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+.admin-table td {
+    padding: 15px 16px;
+    font-size: 12px;
+    color: #53645a;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Admin Forms */
+.admin-form-card {
+    max-width: 800px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.admin-form-card .form-control {
+    margin-bottom: 8px;
+}
+
+.admin-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Buttons */
+.admin-btn {
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.admin-btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.admin-btn-primary:hover {
+    background: var(--green2);
+}
+
+.admin-btn-outline {
+    background: white;
+    border: 1px solid var(--line);
+    color: var(--green);
+}
+
+.admin-btn-danger {
+    background: #fff0ed;
+    color: #b74738;
+}
+
+/* Responsive */
+@media(max-width: 1000px) {
+    .admin-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .admin-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-content {
+        padding: 25px;
+    }
+}
+
+@media(max-width: 700px) {
+    .admin-layout {
+        display: block;
+    }
+
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+    }
+
+    .admin-sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .admin-topbar {
+        padding: 0 20px;
+    }
+
+    .admin-content {
+        padding: 22px 16px;
+    }
+
+    .admin-menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stat-grid {
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        padding: 16px;
+    }
+
+    .admin-welcome h1 {
+        font-size: 27px;
+    }
+}
+
 }
